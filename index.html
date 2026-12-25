@@ -1,1 +1,75 @@
-
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공공기관 지방이전 플랫폼</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="upload-b436b34bed97f03b.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="8" r="4"/><circle cx="24" cy="25" r="5"/><path d="M12 10c9 1 12 5 12 10"/></svg>
+    <div><strong>공공기관 지방이전</strong><small>제2차 이전계획 지역별 배치</small></div></div>
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button role="tab" id="tab-map" data-view="map" aria-controls="view-map" aria-selected="true">지도</button>
+    <button role="tab" id="tab-status" data-view="status" aria-controls="view-status" aria-selected="false" tabindex="-1">이전현황</button>
+  </nav>
+  <span class="asof" id="asof"></span>
+</header>
+<p class="notice" role="note">이 사이트는 정부 공식 서비스가 아닙니다.</p>
+<main>
+  <section class="view" id="view-map" role="tabpanel" aria-labelledby="tab-map">
+    <div id="map"></div><div class="shade"></div>
+    <aside class="panel list" id="list" aria-label="기관 목록">
+      <div class="phead">
+        <div class="row"><input type="search" id="q" placeholder="기관 이름 검색" aria-label="기관 이름 검색" autocomplete="off"><button class="x" id="list-x" aria-label="목록 닫기">✕</button></div>
+        <div class="chips" id="zones" role="group" aria-label="권역 선택"></div>
+      </div>
+      <ul id="orgs"></ul>
+    </aside>
+    <div class="over">
+      <div class="stats" id="stats"></div>
+      <div class="chips fly" id="fly" role="group" aria-label="지역 이동"></div>
+    </div>
+    <div class="zoom panel" role="group" aria-label="지도 조작">
+      <button id="z-in" aria-label="확대">＋</button><button id="z-out" aria-label="축소">－</button>
+      <button id="z-home" aria-label="전국 보기" title="전국 보기">⌂</button>
+      <button id="z-name" aria-pressed="true" title="도시 이름 표시" aria-label="도시 이름 표시">Aa</button>
+      <button id="z-zone" aria-pressed="false" title="권역 색 표시">권역</button>
+      <button id="z-3d" aria-pressed="false" title="입체 보기">3D</button>
+    </div>
+    <div class="play panel" id="play">
+      <button id="pl-go" aria-label="이동 모션 재생">▶</button>
+      <div class="pl"><div class="seg" role="group" aria-label="재생할 내용"><button data-m="inst" aria-pressed="true">출연연 이동</button><button data-m="region" aria-pressed="false">지역별 이동</button></div><div class="pl-t"><b id="pl-a"></b><span id="pl-b"></span></div>
+      <input type="range" id="pl-r" min="0" max="9" value="0" aria-label="재생 위치"></div>
+    </div>
+    <button class="fab" id="fab">목록</button>
+    <aside class="panel detail" id="detail" aria-label="지역 상세" hidden></aside>
+  </section>
+  <section class="view page" id="view-status" role="tabpanel" aria-labelledby="tab-status" hidden><div class="wrap">
+    <h1>이전현황</h1>
+    <p class="lead">수도권 340개 기관을 검토해 174곳의 이전을 결정했습니다. 세종에 있는 2곳도 부산으로 옮겨, 지역별 배치 합계는 176곳입니다.</p>
+    <ol class="stages" id="stages"></ol>
+    <div class="grid">
+      <section class="card"><h2>지역별 이전기관 수</h2><div class="legend" id="legend"></div><div id="bars"></div></section>
+      <section class="card" id="vision"></section>
+    </div>
+    <section class="card" id="tbl-card">
+      <div class="thead"><h2>이전기관 명단 <span id="t-n"></span></h2><button class="btn" id="csv">CSV 내려받기</button></div>
+      <div class="filters"><input type="search" id="t-q" placeholder="기관·분야 검색" aria-label="기관·분야 검색"><select id="t-r" aria-label="지역"></select><select id="t-f" aria-label="분야"></select><select id="t-k" aria-label="기관 유형"></select><select id="t-s" aria-label="추진 단계"></select><button class="ghost" id="t-x">초기화</button></div>
+      <div class="scroll" tabindex="0" aria-label="이전기관 표"><table><thead><tr id="t-h"></tr></thead><tbody id="t-b"></tbody></table></div>
+    </section>
+    <section class="card"><h2>수도권에 남는 기관의 기준</h2><p class="sub">1차 이전 때 13개였던 잔류 기준을 6개로 줄였습니다.</p><div class="crit" id="crit"></div></section>
+    <footer>
+      <p>현 주소는 카카오맵·웹 검색으로 확인한 본사 위치입니다. 거리는 현 주소에서 이전 지역까지의 직선거리입니다. 청주·천안·계룡·영천으로 가는 13곳은 언론에 보도된 배치표의 시군을, 나머지는 혁신도시 등 지역 거점을 기준으로 했으며 최종 입지가 정해지면 달라집니다.</p>
+      <p>자료: 정부 「제2차 공공기관 지방이전 계획」 보도자료·인포그래픽(2026.12.23). 이전계획 수립과 이전 착수 시기는 언론 보도 기준입니다.</p>
+      <p>지도 표시는 지역별 거점(혁신도시·행복도시)의 대략적인 위치이며, 기관별 최종 입지가 아닙니다. 행정경계: 통계청(2018). 위성사진: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a>, EOX IT Services GmbH (CC BY-NC-SA 4.0, 비상업용).</p>
+    </footer>
+  </div></section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="upload-9325042f910887f0.js"></script>
+<script src="upload-c7f7783a4adab1ab.js"></script>
+</body></html>
